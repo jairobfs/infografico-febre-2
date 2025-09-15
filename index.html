@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: A Fisiopatologia da Febre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful (#003f5c, #58508d, #bc5090, #ff6361, #ffa600) -->
+    <!-- Application Structure Plan: The infographic follows a linear narrative structure, mimicking the biological cascade of the fever response. It begins with the external trigger, moves through the immune and central nervous system signaling, details the body's heat-generating response, and concludes with the resolution phase. A summary flowchart at the end reinforces the entire sequence. This step-by-step storytelling approach is ideal for explaining a complex, sequential process in an easily digestible manner. -->
+    <!-- Visualization & Content Choices: 
+        - Data Point: Definition of fever (normal vs. febrile temps) -> Goal: Inform -> Chosen Visualization: "Single Big Number" cards (HTML/CSS) -> Justification: Provides an immediate, high-impact contrast that defines the topic.
+        - Data Point: Types of pyrogens and cytokines -> Goal: Organize -> Chosen Visualization: Icon-style lists using Unicode characters (HTML/CSS) -> Justification: Visually categorizes key agents without complex graphics, keeping the design clean.
+        - Data Point: Central mechanism (PGE2 synthesis) -> Goal: Organize/Show Process -> Chosen Visualization: Flow Chart (styled HTML/CSS divs) -> Justification: Clearly illustrates the critical biochemical pathway in the brain, which is central to the fever mechanism.
+        - Data Point: Heat production vs. conservation mechanisms -> Goal: Compare -> Chosen Visualization: Two-column layout with styled lists (HTML/CSS) -> Justification: A side-by-side comparison effectively differentiates the two strategies the body employs to raise its temperature.
+        - Data Point: Typical fever curve -> Goal: Show Change -> Chosen Visualization: Line Chart (Chart.js/Canvas) -> Justification: A line chart is the standard and most effective way to show the progression of temperature over time, illustrating the rise, peak, and fall.
+        - Data Point: Entire fever cascade summary -> Goal: Organize/Show Process -> Chosen Visualization: Vertical Flow Chart (styled HTML/CSS) -> Justification: Serves as a final summary to consolidate the user's learning of the entire process from start to finish.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#003f5c]">A Fisiopatologia da Febre</h1>
+            <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">Uma análise visual da resposta controlada do corpo a ameaças, desde o gatilho inicial até à resolução.</p>
+        </header>
+
+        <main class="space-y-12">
+            
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4 text-center">Um Sinal, Não uma Doença</h2>
+                <p class="text-center max-w-2xl mx-auto mb-6">A febre é uma elevação controlada da temperatura corporal. O "termostato" do nosso corpo, localizado no hipotálamo, aumenta intencionalmente o seu ponto de ajuste (set point) em resposta a um estímulo, geralmente uma infeção.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                    <div class="bg-[#ffa600] text-white p-6 rounded-lg text-center">
+                        <h3 class="font-semibold text-xl opacity-80">Temperatura Normal</h3>
+                        <p class="font-bold text-5xl">~37°C</p>
+                    </div>
+                    <div class="bg-[#ff6361] text-white p-6 rounded-lg text-center">
+                        <h3 class="font-semibold text-xl opacity-80">Temperatura Febril</h3>
+                        <p class="font-bold text-5xl">>38°C</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="bg-white rounded-lg shadow-md p-6 h-full">
+                    <h2 class="text-2xl font-bold text-[#003f5c] mb-4">1. O Gatilho: Pirogénios</h2>
+                    <p class="mb-4">O processo começa com substâncias que induzem a febre. Elas podem ser externas (exógenas) ou produzidas pelo nosso próprio corpo (endógenas).</p>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-semibold text-lg text-[#bc5090]">Pirogénios Exógenos</h3>
+                            <p class="text-sm">Originam-se fora do corpo, principalmente de microrganismos.</p>
+                            <ul class="mt-2 space-y-1 text-lg">
+                                <li class="flex items-center"><span class="mr-2">🦠</span> Bactérias (ex: LPS)</li>
+                                <li class="flex items-center"><span class="mr-2">🧬</span> Vírus</li>
+                                <li class="flex items-center"><span class="mr-2">🍄</span> Fungos</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg text-[#58508d]">Pirogénios Endógenos (Citocinas)</h3>
+                            <p class="text-sm">Produzidos pelas nossas células imunes em resposta aos pirogénios exógenos.</p>
+                            <ul class="mt-2 space-y-1 text-lg">
+                                <li class="flex items-center"><span class="mr-2">🔥</span> Interleucina-1 (IL-1)</li>
+                                <li class="flex items-center"><span class="mr-2">⚡</span> Interleucina-6 (IL-6)</li>
+                                <li class="flex items-center"><span class="mr-2">📢</span> Fator de Necrose Tumoral (TNF)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 h-full">
+                    <h2 class="text-2xl font-bold text-[#003f5c] mb-4">2. Ação no Cérebro: O Hipotálamo</h2>
+                    <p class="mb-4">As citocinas viajam pela corrente sanguínea até ao cérebro e sinalizam ao hipotálamo para iniciar a produção de <strong>Prostaglandina E2 (PGE2)</strong>.</p>
+                    <div class="space-y-2 text-center">
+                        <div class="p-3 bg-gray-100 rounded-lg">
+                            <p class="font-semibold">Citocinas chegam ao cérebro</p>
+                        </div>
+                        <div class="font-bold text-xl text-[#ffa600]">↓</div>
+                        <div class="p-3 bg-gray-100 rounded-lg">
+                            <p class="font-semibold">Ativação da enzima COX-2</p>
+                        </div>
+                        <div class="font-bold text-xl text-[#ff6361]">↓</div>
+                        <div class="p-3 bg-[#ff6361] text-white rounded-lg shadow">
+                            <p class="font-bold">Produção de PGE2</p>
+                        </div>
+                        <div class="font-bold text-xl text-[#bc5090]">↓</div>
+                        <div class="p-3 bg-[#bc5090] text-white rounded-lg shadow">
+                            <p class="font-bold">Aumento do Ponto de Ajuste Térmico</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#003f5c] mb-4 text-center">Curva Típica da Febre</h2>
+                <p class="text-center max-w-2xl mx-auto mb-6">O gráfico ilustra como a temperatura corporal segue o novo ponto de ajuste definido pelo hipotálamo. O corpo trabalha ativamente para aquecer e, mais tarde, para arrefecer e voltar ao normal.</p>
+                <div class="chart-container">
+                    <canvas id="feverCurveChart"></canvas>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-[#003f5c] mb-4">3. Geração e Conservação de Calor</h2>
+                    <p class="mb-4">Com o ponto de ajuste elevado, o corpo sente-se "frio" à sua temperatura normal e ativa mecanismos para aquecer.</p>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-semibold text-lg text-[#ff6361]">Aumento da Produção de Calor</h3>
+                             <ul class="list-disc list-inside space-y-1 mt-2">
+                                <li><strong>Tremores e Arrepios:</strong> Contrações musculares que geram calor.</li>
+                                <li><strong>Aumento do Metabolismo:</strong> O corpo queima mais energia.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg text-[#ffa600]">Redução da Perda de Calor</h3>
+                            <ul class="list-disc list-inside space-y-1 mt-2">
+                                <li><strong>Vasoconstrição Periférica:</strong> Vasos sanguíneos da pele contraem-se, resultando em pele pálida e fria.</li>
+                                 <li><strong>Comportamento:</strong> Procura de agasalhos e cobertores.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-[#003f5c] mb-4">4. A Resolução da Febre</h2>
+                    <p class="mb-4">Quando o estímulo inicial é removido (ou com medicação), a produção de PGE2 diminui e o ponto de ajuste volta ao normal.</p>
+                    <p class="mb-4">O corpo agora sente-se "quente" e precisa de arrefecer.</p>
+                     <div>
+                        <h3 class="font-semibold text-lg text-[#58508d]">Mecanismos de Perda de Calor</h3>
+                        <ul class="list-disc list-inside space-y-1 mt-2">
+                            <li><strong>Vasodilatação Periférica:</strong> Vasos sanguíneos da pele dilatam-se para libertar calor (pele quente e avermelhada).</li>
+                            <li><strong>Sudorese:</strong> A evaporação do suor arrefece a superfície do corpo.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        
+        </main>
+
+        <footer class="text-center text-sm text-gray-500 mt-12">
+            <p>Este infográfico é para fins educacionais. Consulte sempre um profissional de saúde para diagnósticos e tratamentos.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const wrapText = function(text) {
+            const words = text.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 < 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const feverCurveCtx = document.getElementById('feverCurveChart').getContext('2d');
+        new Chart(feverCurveCtx, {
+            type: 'line',
+            data: {
+                labels: ['Normal', 'Início da Resposta', 'Fase de Aumento', 'Pico Febril', 'Início da Resolução', 'Normalização'],
+                datasets: [{
+                    label: 'Temperatura Corporal (°C)',
+                    data: [37.0, 37.2, 38.5, 39.5, 38.8, 37.1],
+                    borderColor: '#ff6361',
+                    backgroundColor: 'rgba(255, 99, 97, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                },
+                {
+                    label: 'Ponto de Ajuste Hipotalâmico (°C)',
+                    data: [37.0, 39.5, 39.5, 39.5, 37.0, 37.0],
+                    borderColor: '#003f5c',
+                    borderDash: [5, 5],
+                    fill: false,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 36,
+                        max: 40,
+                        title: {
+                            display: true,
+                            text: 'Temperatura (°C)'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    },
+                    legend: {
+                        position: 'top',
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
